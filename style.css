@@ -1,0 +1,192 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4vw;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+button,
+select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+}
+
+button {
+    background: #38bdf8;
+    cursor: pointer;
+}
+
+.info {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.game-board {
+    display: grid;
+    gap: 15px;
+    max-width: 95vw;
+    /* Garante que não ultrapasse a largura da tela */
+    width: fit-content;
+    /* Ajusta o container ao conteúdo */
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #1e293b;
+    /* Cor de fundo mais suave que o vermelho */
+    border-radius: 15px;
+    justify-items: center;
+}
+
+.card {
+    position: relative;
+    cursor: pointer;
+    background: #1e293b;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    width: 100px;
+    /* Tamanho fixo para os cards não ficarem gigantes */
+    aspect-ratio: 1 / 1;
+    perspective: 1000px;
+    /* Necessário para o efeito 3D */
+
+}
+
+.card.flip {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+}
+
+.front {
+    background: #334155;
+}
+
+.back {
+    transform: rotateY(180deg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Vitória modal */
+/* Fundo escurecido do Modal */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card de Vitória */
+.modal-content {
+    background: #1e293b;
+    width: 80%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    animation: popIn 0.5s cubic-bezier(0.26, 0.53, 0.74, 1.48);
+}
+
+.modal-content h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+    font-size: 3rem;
+}
+
+.results {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+#playAgain {
+    background: #22c55e; /* Verde para sucesso */
+    color: white;
+    padding: 15px 30px;
+    font-size: 2.5rem;
+    transition: transform 0.2s;
+}
+
+#playAgain:hover {
+    transform: scale(1.1);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+/* Fechamento vitória modal */
+
+/* RESPONSIVO */
+/* Celulares pequenos (até 480px) */
+@media (min-width: 320px) and (max-width:768px) {
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .controls {
+        text-align: center;
+    }
+
+    button,
+    select {
+        padding: 20px 40px;
+        font-size: 2.5rem;
+        margin: 1rem auto;
+    }
+
+    .info {
+        font-size: 2.9rem;
+        margin-bottom: 2rem;
+    }
+
+    .game-board {
+        gap: 8px;
+        /* Espaço menor entre cards no celular */
+        max-width: 800px;
+        width: 100%;
+        height: 700px;
+    }
+
+    .card {
+        width: 150px;
+    }
+}
+
+/* Tablets e Desktops (600px+) */
+@media (min-width: 769px) {
+    .game-board {
+        max-width: 600px;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo da Memória</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🧠 Jogo da Memória</h1>
+
+        <div class="controls">
+            <select id="level">
+                <option value="easy">Fácil</option>
+                <option value="medium">Médio</option>
+                <option value="hard">Difícil</option>
+            </select>
+
+            <button id="start">Iniciar</button>
+        </div>
+
+        <div class="info">
+            ⏱️ Tempo: <span id="time">0</span>s |
+            🧮 Tentativas: <span id="tries">0</span>
+        </div>
+    </header>
+
+    <main class="game-board" id="gameBoard"></main>
+
+    <div id="victoryModal" class="modal">
+        <div class="modal-content">
+            <h2>✨ 🎉 Parabéns! 🎉 ✨</h2>
+            <div class="results">
+                <p>⏱️ Tempo: <span id="finalTime">0</span>s</p>
+                <p>🧮 Tentativas: <span id="finalTries">0</span></p>
+            </div>
+            <button id="playAgain">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
